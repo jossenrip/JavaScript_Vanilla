@@ -77,11 +77,20 @@ solicitada existe y pertenece a las secciones de la aplicación.
 Al abrir la aplicación se muestra una pantalla de bienvenida
 durante cinco segundos.
 
-Mediante la función setTimeout() se programa la transición
-automática a la pantalla de acceso sin recargar la página.
+El usuario puede acceder de dos formas:
 
-La lógica de esta pantalla se encuentra en el módulo
-`js/bienvenida.js`.
+- Automáticamente, cuando transcurren cinco segundos.
+- Pulsando la combinación de teclas Ctrl + F10.
+
+La transición se realiza mediante la manipulación del DOM,
+sin necesidad de recargar la página.
+
+Para evitar que la transición se produzca más de una vez,
+se cancela el temporizador mediante clearTimeout() y se
+elimina el manejador del evento de teclado mediante
+removeEventListener().
+
+La lógica se encuentra en el módulo `js/bienvenida.js`.
 
 ## Estado del desarrollo
 
@@ -90,7 +99,8 @@ La lógica de esta pantalla se encuentra en el módulo
 - [x] Funciones auxiliares de programación asíncrona y fechas.
 - [x] Pantalla de bienvenida.
 - [x] Transición automática tras cinco segundos.
-- [ ] Acceso mediante Ctrl + F10.
+- [x] Acceso mediante Ctrl + F10.
+- [x] Cancelación del temporizador y transición única.
 - [ ] Formulario de acceso y validación del usuario.
 - [ ] Pantalla de inicio.
 - [ ] Gestión de tarjetas de vocabulario.
