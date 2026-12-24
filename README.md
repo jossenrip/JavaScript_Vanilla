@@ -47,10 +47,24 @@ Para almacenar objetos y arrays se utiliza `JSON.stringify()` y
 
 Las cookies tienen una duración predeterminada de 365 días.
 
+## Funciones auxiliares
+
+El módulo `js/utilidades.js` contiene funciones comunes que
+se reutilizan en diferentes partes de la aplicación.
+
+- `esperar(ms)`: permite realizar esperas asíncronas mediante
+  promesas y temporizadores sin bloquear la interfaz.
+- `formatearFechaHora(fecha)`: devuelve la fecha y hora con
+  el formato DD/MM/AAAA a las HH:MM:SS.
+
+Para garantizar que los días, meses, horas, minutos y segundos
+tengan dos cifras se utiliza la función auxiliar `dosCifras()`.
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
 - [x] Funciones de gestión de cookies.
+- [x] Funciones auxiliares de programación asíncrona y fechas.
 - [ ] Pantalla de bienvenida y acceso.
 - [ ] Pantalla de inicio.
 - [ ] Gestión de tarjetas de vocabulario.
