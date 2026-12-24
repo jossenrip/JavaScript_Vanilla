@@ -92,6 +92,21 @@ removeEventListener().
 
 La lógica se encuentra en el módulo `js/bienvenida.js`.
 
+## Formulario de acceso
+
+La pantalla de acceso dispone de un formulario para introducir
+el nombre de usuario.
+
+Al acceder a esta pantalla, el campo de texto recibe
+automáticamente el foco mediante el método focus().
+
+Se ha desactivado la validación nativa del navegador para
+gestionar posteriormente las comprobaciones mediante JavaScript.
+
+El formulario incorpora una etiqueta asociada al campo,
+un mensaje de ayuda y un espacio destinado a mostrar
+los errores de validación.
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
@@ -101,7 +116,9 @@ La lógica se encuentra en el módulo `js/bienvenida.js`.
 - [x] Transición automática tras cinco segundos.
 - [x] Acceso mediante Ctrl + F10.
 - [x] Cancelación del temporizador y transición única.
-- [ ] Formulario de acceso y validación del usuario.
+- [x] Formulario de acceso.
+- [ ] Validación del nombre de usuario.
+- [ ] Normalización e identificación de usuarios.
 - [ ] Pantalla de inicio.
 - [ ] Gestión de tarjetas de vocabulario.
 - [ ] Parte opcional 1.

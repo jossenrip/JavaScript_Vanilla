@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>VocabApp</title>
-        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="stylesheet" href="css/estilos.css" />
         <script type="module" src="js/main.js"></script>
     </head>
     <body>
@@ -20,6 +20,23 @@
 
             <section id="acceso" class="pantalla" hidden>
                 <h2>Acceso de usuario</h2>
+
+                <form id="formularioAcceso" novalidate>
+                    <label for="usuario">Nombre de usuario</label>
+
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Ejemplo: Jose_2026"
+                        autocomplete="username"
+                        aria-describedby="ayudaUsuario errorUsuario"
+                    />
+
+                    <p id="ayudaUsuario">Introduce tu nombre de usuario y pulsa Enter.</p>
+
+                    <p id="errorUsuario" role="alert"></p>
+                </form>
             </section>
         </main>
     </body>

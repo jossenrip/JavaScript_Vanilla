@@ -27,3 +27,49 @@ main {
     padding: 2rem;
     text-align: center;
 }
+
+/* Formulario de acceso */
+
+#formularioAcceso {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+#formularioAcceso label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+#usuario {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+#usuario:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+#ayudaUsuario {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+#errorUsuario {
+    color: #b91c1c;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+#errorUsuario:empty {
+    margin: 0;
+}
