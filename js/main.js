@@ -1,2 +1,2 @@
-const aplicacion="VocabApp"
-console.log( aplicacion )
+const aplicacion = "VocabApp";
+console.log(aplicacion);
