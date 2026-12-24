@@ -1,4 +1,3 @@
-
 # VocabApp
 
 ## Autor
@@ -30,9 +29,28 @@ para cada usuario.
 3. Ejecutar index.html mediante Live Server.
 4. Abrir la aplicación en Mozilla Firefox.
 
+## Almacenamiento de datos
+
+La aplicación utiliza cookies para almacenar los datos de forma
+persistente en el navegador.
+
+Se ha implementado el módulo `js/cookies.js`, que contiene tres
+funciones reutilizables:
+
+- `guardarCookie()`: crea o actualiza una cookie.
+- `leerCookie()`: recupera el contenido de una cookie.
+- `eliminarCookie()`: elimina una cookie existente.
+
+Para almacenar objetos y arrays se utiliza `JSON.stringify()` y
+`encodeURIComponent()`. Para recuperar los datos se emplean
+`decodeURIComponent()` y `JSON.parse()`.
+
+Las cookies tienen una duración predeterminada de 365 días.
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
+- [x] Funciones de gestión de cookies.
 - [ ] Pantalla de bienvenida y acceso.
 - [ ] Pantalla de inicio.
 - [ ] Gestión de tarjetas de vocabulario.
