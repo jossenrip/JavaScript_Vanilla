@@ -1,3 +1,5 @@
+import { iniciarBienvenida } from "./bienvenida.js";
+
 const pantallas = document.querySelectorAll(".pantalla");
 
 export function mostrarPantalla(id) {
@@ -14,4 +16,4 @@ export function mostrarPantalla(id) {
     return true;
 }
 
-mostrarPantalla("bienvenida");
+iniciarBienvenida(mostrarPantalla);

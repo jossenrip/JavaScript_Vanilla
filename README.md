@@ -72,12 +72,26 @@ sin necesidad de recargar la página.
 Antes de realizar el cambio se comprueba que la pantalla
 solicitada existe y pertenece a las secciones de la aplicación.
 
+## Pantalla de bienvenida
+
+Al abrir la aplicación se muestra una pantalla de bienvenida
+durante cinco segundos.
+
+Mediante la función setTimeout() se programa la transición
+automática a la pantalla de acceso sin recargar la página.
+
+La lógica de esta pantalla se encuentra en el módulo
+`js/bienvenida.js`.
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
 - [x] Funciones de gestión de cookies.
 - [x] Funciones auxiliares de programación asíncrona y fechas.
-- [ ] Pantalla de bienvenida y acceso.
+- [x] Pantalla de bienvenida.
+- [x] Transición automática tras cinco segundos.
+- [ ] Acceso mediante Ctrl + F10.
+- [ ] Formulario de acceso y validación del usuario.
 - [ ] Pantalla de inicio.
 - [ ] Gestión de tarjetas de vocabulario.
 - [ ] Parte opcional 1.
