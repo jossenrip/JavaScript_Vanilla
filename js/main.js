@@ -1,2 +1,17 @@
-const aplicacion = "VocabApp";
-console.log(aplicacion);
+const pantallas = document.querySelectorAll(".pantalla");
+
+export function mostrarPantalla(id) {
+    const destino = document.getElementById(id);
+
+    if (!destino || !destino.classList.contains("pantalla")) {
+        return false;
+    }
+
+    for (const pantalla of pantallas) {
+        pantalla.hidden = pantalla !== destino;
+    }
+
+    return true;
+}
+
+mostrarPantalla("bienvenida");

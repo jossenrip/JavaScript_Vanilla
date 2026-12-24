@@ -60,6 +60,18 @@ se reutilizan en diferentes partes de la aplicación.
 Para garantizar que los días, meses, horas, minutos y segundos
 tengan dos cifras se utiliza la función auxiliar `dosCifras()`.
 
+## Navegación entre pantallas
+
+La aplicación utiliza una única página HTML, en la que cada
+pantalla se representa mediante una sección independiente.
+
+La función `mostrarPantalla()` permite cambiar la sección
+visible mediante la manipulación del DOM y el atributo `hidden`,
+sin necesidad de recargar la página.
+
+Antes de realizar el cambio se comprueba que la pantalla
+solicitada existe y pertenece a las secciones de la aplicación.
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
