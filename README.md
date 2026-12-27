@@ -107,6 +107,23 @@ El formulario incorpora una etiqueta asociada al campo,
 un mensaje de ayuda y un espacio destinado a mostrar
 los errores de validación.
 
+La validación del nombre de usuario se realiza mediante una
+expresión regular al perder el foco del campo o pulsar Enter.
+
+El nombre de usuario debe cumplir las siguientes condiciones:
+
+- Tener entre 5 y 15 caracteres.
+- Comenzar por una letra.
+- Contener al menos un número.
+- Admitir únicamente letras sin acentos, números, puntos
+  y guiones bajos.
+
+Cuando el formato es incorrecto, se muestra un mensaje de
+error junto al campo y se selecciona el texto introducido
+para facilitar su corrección.
+
+El mensaje de error desaparece cuando el contenido es válido.
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
@@ -117,7 +134,10 @@ los errores de validación.
 - [x] Acceso mediante Ctrl + F10.
 - [x] Cancelación del temporizador y transición única.
 - [x] Formulario de acceso.
-- [ ] Validación del nombre de usuario.
+- [x] Validación del nombre de usuario mediante expresión regular.
+- [x] Validación al perder el foco y pulsar Enter.
+- [x] Gestión de errores y selección del texto incorrecto.
+- [ ] Normalización e identificación de usuarios.
 - [ ] Normalización e identificación de usuarios.
 - [ ] Pantalla de inicio.
 - [ ] Gestión de tarjetas de vocabulario.

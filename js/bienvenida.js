@@ -1,6 +1,13 @@
+export function validarUsuario(nombre) {
+    const patron = /^[a-zA-Z](?=.*[0-9])[a-zA-Z0-9._]{4,14}$/;
+
+    return patron.test(nombre);
+}
+
 export function iniciarBienvenida(mostrarPantalla) {
     const formulario = document.getElementById("formularioAcceso");
     const usuario = document.getElementById("usuario");
+    const errorUsuario = document.getElementById("errorUsuario");
 
     mostrarPantalla("bienvenida");
 
@@ -18,11 +25,41 @@ export function iniciarBienvenida(mostrarPantalla) {
         }
     }
 
+    function limpiarError() {
+        errorUsuario.textContent = "";
+        usuario.removeAttribute("aria-invalid");
+    }
+
+    function comprobarUsuario() {
+        if (!validarUsuario(usuario.value)) {
+            errorUsuario.textContent =
+                "El usuario debe tener entre 5 y 15 caracteres, empezar por una letra, contener al menos un número y utilizar solo letras sin acentos, números, puntos o guiones bajos.";
+
+            usuario.setAttribute("aria-invalid", "true");
+            usuario.select();
+
+            return false;
+        }
+
+        limpiarError();
+
+        return true;
+    }
+
     const temporizador = setTimeout(mostrarAcceso, 5000);
 
     document.addEventListener("keydown", manejarTecla);
 
+    usuario.addEventListener("blur", comprobarUsuario);
+
     formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
+        comprobarUsuario();
+    });
+
+    usuario.addEventListener("input", () => {
+        if (validarUsuario(usuario.value)) {
+            limpiarError();
+        }
     });
 }

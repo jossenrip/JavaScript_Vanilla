@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -72,4 +71,15 @@ main {
 
 #errorUsuario:empty {
     margin: 0;
+}
+
+/* Estado de error del usuario */
+
+#usuario[aria-invalid="true"] {
+    border-color: #b91c1c;
+    background-color: #fef2f2;
+}
+
+#usuario[aria-invalid="true"]:focus {
+    outline-color: #b91c1c;
 }
