@@ -124,6 +124,24 @@ para facilitar su corrección.
 
 El mensaje de error desaparece cuando el contenido es válido.
 
+## Identificación de usuarios
+
+Una vez validado el nombre de usuario, la aplicación accede a
+la pantalla de inicio y muestra un saludo personalizado.
+
+Para identificar a cada usuario se utiliza un objeto con dos
+propiedades:
+
+- `nombre`: conserva el nombre introducido por el usuario.
+- `id`: almacena el nombre convertido a minúsculas mediante
+  el método `toLowerCase()`.
+
+De esta forma, nombres como `Ana.G7`, `ANA.G7` y `ana.g7`
+corresponden al mismo identificador.
+
+El acceso se realiza tanto al pulsar Enter como al perder
+el foco del campo, siempre que el nombre sea válido.
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
@@ -137,9 +155,11 @@ El mensaje de error desaparece cuando el contenido es válido.
 - [x] Validación del nombre de usuario mediante expresión regular.
 - [x] Validación al perder el foco y pulsar Enter.
 - [x] Gestión de errores y selección del texto incorrecto.
-- [ ] Normalización e identificación de usuarios.
-- [ ] Normalización e identificación de usuarios.
-- [ ] Pantalla de inicio.
+- [x] Normalización e identificación de usuarios.
+- [x] Acceso a la pantalla de inicio.
+- [x] Saludo personalizado.
+- [ ] Gestión de la última visita.
+- [ ] Navegación a la pantalla de tarjetas.
 - [ ] Gestión de tarjetas de vocabulario.
 - [ ] Parte opcional 1.
 - [ ] Parte opcional 2.

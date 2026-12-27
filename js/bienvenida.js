@@ -4,7 +4,7 @@ export function validarUsuario(nombre) {
     return patron.test(nombre);
 }
 
-export function iniciarBienvenida(mostrarPantalla) {
+export function iniciarBienvenida(mostrarPantalla, acceder) {
     const formulario = document.getElementById("formularioAcceso");
     const usuario = document.getElementById("usuario");
     const errorUsuario = document.getElementById("errorUsuario");
@@ -46,16 +46,29 @@ export function iniciarBienvenida(mostrarPantalla) {
         return true;
     }
 
+    function intentarAcceso() {
+        if (!comprobarUsuario()) {
+            return;
+        }
+
+        usuario.removeEventListener("blur", intentarAcceso);
+        formulario.removeEventListener("submit", enviarFormulario);
+
+        acceder(usuario.value);
+    }
+
+    function enviarFormulario(evento) {
+        evento.preventDefault();
+        intentarAcceso();
+    }
+
     const temporizador = setTimeout(mostrarAcceso, 5000);
 
     document.addEventListener("keydown", manejarTecla);
 
-    usuario.addEventListener("blur", comprobarUsuario);
+    usuario.addEventListener("blur", intentarAcceso);
 
-    formulario.addEventListener("submit", (evento) => {
-        evento.preventDefault();
-        comprobarUsuario();
-    });
+    formulario.addEventListener("submit", enviarFormulario);
 
     usuario.addEventListener("input", () => {
         if (validarUsuario(usuario.value)) {
