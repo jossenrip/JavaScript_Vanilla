@@ -143,6 +143,33 @@ corresponden al mismo identificador.
 El acceso se realiza tanto al pulsar Enter como al perder
 el foco del campo, siempre que el nombre sea válido.
 
+## Pantalla de inicio
+
+Una vez validado el nombre de usuario, la aplicación muestra
+un saludo personalizado y la información correspondiente
+a su última visita.
+
+Si el usuario accede por primera vez, se muestra el mensaje
+"Es tu primera visita".
+
+En los siguientes accesos se recupera la fecha y hora de
+la visita anterior con el formato DD/MM/AAAA a las HH:MM:SS.
+
+### Almacenamiento de visitas
+
+Cada usuario dispone de una cookie independiente cuyo nombre
+se genera mediante el prefijo `vocabapp_visita_` seguido
+del identificador normalizado del usuario.
+
+La fecha se almacena como un valor numérico en milisegundos
+mediante `Date.now()`.
+
+Al acceder, primero se recupera la visita anterior y después
+se almacena la fecha actual para el siguiente acceso.
+
+La gestión de las visitas se encuentra en el módulo
+`js/inicio.js`.
+
 ## Pruebas funcionales
 
 ### Pantalla de bienvenida y acceso
@@ -163,6 +190,16 @@ el foco del campo, siempre que el nombre sea válido.
 | Corregir un usuario incorrecto | Eliminar el mensaje de error |
 | Acceder con `Ana.G7` y `ana.g7` | Obtener el mismo identificador |
 
+### Pantalla de inicio
+
+| Prueba | Resultado esperado |
+| --- | --- |
+| Primer acceso | Mostrar el mensaje de primera visita |
+| Segundo acceso | Mostrar la fecha de la visita anterior |
+| Cambiar mayúsculas del usuario | Recuperar la misma visita |
+| Acceder con otro usuario | Mantener visitas independientes |
+| Fecha con valores inferiores a diez | Añadir ceros a la izquierda |
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
@@ -180,7 +217,9 @@ el foco del campo, siempre que el nombre sea válido.
 - [x] Normalización e identificación de usuarios.
 - [x] Acceso a la pantalla de inicio.
 - [x] Saludo personalizado.
-- [ ] Gestión de la última visita.
+- [x] Gestión de la última visita.
+- [x] Persistencia independiente de visitas por usuario.
+- [x] Formato de fecha y hora con ceros a la izquierda.
 - [ ] Navegación a la pantalla de tarjetas.
 - [ ] Gestión de tarjetas de vocabulario.
 - [ ] Parte opcional 1.

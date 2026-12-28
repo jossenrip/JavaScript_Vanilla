@@ -1,4 +1,5 @@
 import { iniciarBienvenida } from "./bienvenida.js";
+import { registrarVisita } from "./inicio.js";
 
 const pantallas = document.querySelectorAll(".pantalla");
 
@@ -24,8 +25,7 @@ function acceder(nombre) {
         id: nombre.toLowerCase()
     };
 
-    document.getElementById("saludo").textContent = "Hola " + usuarioActual.nombre;
-
+    registrarVisita(usuarioActual);
     mostrarPantalla("inicio");
 }
 
