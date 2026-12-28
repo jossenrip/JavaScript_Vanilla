@@ -1,5 +1,6 @@
 import { iniciarBienvenida } from "./bienvenida.js";
 import { registrarVisita } from "./inicio.js";
+import { configurarTarjetas } from "./tarjetas.js";
 
 const pantallas = document.querySelectorAll(".pantalla");
 
@@ -30,3 +31,4 @@ function acceder(nombre) {
 }
 
 iniciarBienvenida(mostrarPantalla, acceder);
+configurarTarjetas(mostrarPantalla);

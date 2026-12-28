@@ -83,3 +83,102 @@ main {
 #usuario[aria-invalid="true"]:focus {
     outline-color: #b91c1c;
 }
+
+/* Botones generales */
+
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #1e3a5f;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background-color: #295382;
+}
+
+button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    background-color: #6b7280;
+    cursor: not-allowed;
+}
+
+/* Pantalla de inicio */
+
+#inicio {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#ultimaVisita {
+    margin-bottom: 2rem;
+    color: #4b5563;
+}
+
+/* Pantalla de tarjetas */
+
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    margin: 2rem 0;
+    text-align: left;
+}
+
+#formularioTarjeta,
+#listadoTarjetas {
+    min-width: 0;
+    padding: 1.5rem;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#formularioTarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#formularioTarjeta label {
+    font-weight: bold;
+}
+
+#formularioTarjeta input,
+#formularioTarjeta select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+#formularioTarjeta input:focus,
+#formularioTarjeta select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+#guardarTarjeta {
+    margin-top: 1rem;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 768px) {
+    .contenedor-tarjetas {
+        grid-template-columns: 1fr;
+    }
+}

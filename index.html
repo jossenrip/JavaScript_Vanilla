@@ -42,6 +42,49 @@
                 <h2 id="saludo"></h2>
 
                 <p id="ultimaVisita"></p>
+
+                <button type="button" id="irTarjetas">Tarjetas</button>
+            </section>
+            <section id="tarjetas" class="pantalla" hidden>
+                <h2>Tarjetas de vocabulario</h2>
+
+                <div class="contenedor-tarjetas">
+                    <form id="formularioTarjeta" novalidate>
+                        <h3>Nueva tarjeta</h3>
+
+                        <label for="palabra">Palabra</label>
+                        <input type="text" id="palabra" name="palabra" />
+
+                        <label for="traduccion">Traducción</label>
+                        <input type="text" id="traduccion" name="traduccion" />
+
+                        <label for="categoria">Categoría</label>
+                        <select id="categoria" name="categoria">
+                            <option value="">-- Elige una categoría --</option>
+                            <option value="Sustantivo">Sustantivo</option>
+                            <option value="Verbo">Verbo</option>
+                            <option value="Adjetivo">Adjetivo</option>
+                            <option value="Expresión">Expresión</option>
+                        </select>
+
+                        <label for="dificultad">Dificultad (1-5)</label>
+                        <input
+                            type="text"
+                            id="dificultad"
+                            name="dificultad"
+                            inputmode="numeric"
+                            maxlength="1"
+                        />
+
+                        <button type="submit" id="guardarTarjeta" disabled>Guardar</button>
+                    </form>
+
+                    <div id="listadoTarjetas">
+                        <h3>Mis tarjetas</h3>
+                    </div>
+                </div>
+
+                <button type="button" id="volverInicio">Atrás</button>
             </section>
         </main>
     </body>

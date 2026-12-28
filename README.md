@@ -170,6 +170,27 @@ se almacena la fecha actual para el siguiente acceso.
 La gestión de las visitas se encuentra en el módulo
 `js/inicio.js`.
 
+## Navegación a Tarjetas
+
+Desde la pantalla de inicio se puede acceder a la gestión
+de tarjetas mediante el botón Tarjetas.
+
+Cada vez que se accede a esta pantalla, el formulario
+recupera sus valores iniciales mediante el método `reset()`.
+
+El formulario dispone de los siguientes campos:
+
+- Palabra.
+- Traducción.
+- Categoría.
+- Dificultad.
+
+El botón Atrás permite regresar a la pantalla de inicio
+sin modificar la información de la última visita.
+
+La navegación y los eventos de esta pantalla se gestionan
+desde el módulo `js/tarjetas.js`.
+
 ## Pruebas funcionales
 
 ### Pantalla de bienvenida y acceso
@@ -200,6 +221,16 @@ La gestión de las visitas se encuentra en el módulo
 | Acceder con otro usuario | Mantener visitas independientes |
 | Fecha con valores inferiores a diez | Añadir ceros a la izquierda |
 
+### Navegación a Tarjetas
+
+| Prueba | Resultado esperado |
+| --- | --- |
+| Pulsar Tarjetas | Mostrar la pantalla de tarjetas |
+| Acceder al formulario | Mostrar los campos vacíos |
+| Pulsar Atrás | Regresar a Inicio |
+| Volver a entrar | Restablecer los campos del formulario |
+| Navegar varias veces | Conservar la fecha de la última visita |
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
@@ -220,7 +251,11 @@ La gestión de las visitas se encuentra en el módulo
 - [x] Gestión de la última visita.
 - [x] Persistencia independiente de visitas por usuario.
 - [x] Formato de fecha y hora con ceros a la izquierda.
-- [ ] Navegación a la pantalla de tarjetas.
+- [x] Navegación a la pantalla de tarjetas.
+- [x] Estructura del formulario de tarjetas.
+- [x] Reinicio del formulario al acceder.
+- [x] Navegación de regreso a Inicio.
+- [ ] Validación de los campos de las tarjetas.
 - [ ] Gestión de tarjetas de vocabulario.
 - [ ] Parte opcional 1.
 - [ ] Parte opcional 2.
