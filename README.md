@@ -100,8 +100,9 @@ el nombre de usuario.
 Al acceder a esta pantalla, el campo de texto recibe
 automáticamente el foco mediante el método focus().
 
-Se ha desactivado la validación nativa del navegador para
-gestionar posteriormente las comprobaciones mediante JavaScript.
+La validación nativa del navegador se ha desactivado mediante
+el atributo `novalidate` para gestionar las comprobaciones y
+los mensajes de error directamente desde JavaScript.
 
 El formulario incorpora una etiqueta asociada al campo,
 un mensaje de ayuda y un espacio destinado a mostrar
@@ -142,11 +143,32 @@ corresponden al mismo identificador.
 El acceso se realiza tanto al pulsar Enter como al perder
 el foco del campo, siempre que el nombre sea válido.
 
+## Pruebas funcionales
+
+### Pantalla de bienvenida y acceso
+
+| Prueba | Resultado esperado |
+| --- | --- |
+| Abrir la aplicación | Mostrar la bienvenida |
+| Esperar cinco segundos | Mostrar la pantalla de acceso |
+| Pulsar Ctrl + F10 | Acceder inmediatamente |
+| Pulsar Ctrl + F10 varias veces | Realizar una única transición |
+| Introducir `ana1` | Mostrar error por longitud |
+| Introducir `7abcd` | Mostrar error por carácter inicial |
+| Introducir `anagarcia` | Mostrar error por ausencia de dígitos |
+| Introducir `andrés_1` | Mostrar error por carácter no permitido |
+| Introducir `ana.garcia7` | Acceder a la pantalla de inicio |
+| Pulsar Enter | Validar el nombre de usuario |
+| Perder el foco | Validar el nombre de usuario |
+| Corregir un usuario incorrecto | Eliminar el mensaje de error |
+| Acceder con `Ana.G7` y `ana.g7` | Obtener el mismo identificador |
+
 ## Estado del desarrollo
 
 - [x] Preparación del entorno de desarrollo.
 - [x] Funciones de gestión de cookies.
 - [x] Funciones auxiliares de programación asíncrona y fechas.
+- [x] Navegación entre pantallas mediante el DOM.
 - [x] Pantalla de bienvenida.
 - [x] Transición automática tras cinco segundos.
 - [x] Acceso mediante Ctrl + F10.
