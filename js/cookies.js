@@ -2,6 +2,7 @@ export function guardarCookie(nombre, valor, dias = 365) {
     const fecha = new Date();
     fecha.setDate(fecha.getDate() + dias);
 
+    // Serializamos los datos y codificamos los caracteres especiales.
     const contenido = encodeURIComponent(JSON.stringify(valor));
 
     document.cookie = `${nombre}=${contenido}; expires=${fecha.toUTCString()}; path=/`;

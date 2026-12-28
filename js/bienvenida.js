@@ -12,6 +12,7 @@ export function iniciarBienvenida(mostrarPantalla, acceder) {
     mostrarPantalla("bienvenida");
 
     function mostrarAcceso() {
+        // Evitamos que el acceso se ejecute dos veces.
         clearTimeout(temporizador);
         document.removeEventListener("keydown", manejarTecla);
         mostrarPantalla("acceso");
@@ -51,6 +52,7 @@ export function iniciarBienvenida(mostrarPantalla, acceder) {
             return;
         }
 
+        // Evitamos un segundo acceso al perder el foco durante la navegación.
         usuario.removeEventListener("blur", intentarAcceso);
         formulario.removeEventListener("submit", enviarFormulario);
 

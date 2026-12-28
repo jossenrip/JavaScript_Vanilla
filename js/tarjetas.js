@@ -6,6 +6,7 @@ export function configurarTarjetas(mostrarPantalla) {
     const guardar = document.getElementById("guardarTarjeta");
 
     irTarjetas.addEventListener("click", () => {
+        // Reiniciamos el formulario al entrar de nuevo en la pantalla.
         formulario.reset();
         guardar.disabled = true;
 
