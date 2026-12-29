@@ -215,6 +215,21 @@ Se ha definido una lista de categorías permitidas:
 La función `validarCategoria()` utiliza el método `includes()`
 para comprobar que el valor recibido pertenece a dicha lista.
 
+### Dificultad
+
+El campo dificultad admite únicamente un dígito comprendido
+entre el 1 y el 5.
+
+La validación se realiza mediante una expresión regular y
+los siguientes eventos:
+
+- `beforeinput`: impide la introducción de caracteres no válidos.
+- `paste`: comprueba el contenido antes de permitir su pegado.
+- `input`: realiza una comprobación adicional del valor introducido.
+
+El campo permite eliminar su contenido para introducir
+un nuevo nivel de dificultad.
+
 ## Pruebas funcionales
 
 ### Pantalla de bienvenida y acceso
@@ -281,7 +296,7 @@ para comprobar que el valor recibido pertenece a dicha lista.
 - [x] Navegación de regreso a Inicio.
 - [x] Función de validación de palabra y traducción.
 - [x] Función de validación de categoría.
-- [ ] Restricción de los valores de dificultad.
+- [x] Implementación de la restricción de dificultad del 1 al 5.
 - [ ] Validación dinámica del formulario de tarjetas.
 - [ ] Gestión de tarjetas de vocabulario.
 - [ ] Parte opcional 1.
