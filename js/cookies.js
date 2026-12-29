@@ -1,34 +1,61 @@
-export function guardarCookie(nombre, valor, dias = 365) {
-    const fecha = new Date();
-    fecha.setDate(fecha.getDate() + dias);
+// Guarda un valor en una cookie durante los días indicados.
+export function guardarCookie(
+  nombre,
+  valor,
+  dias = 365,
+  limite = Infinity
+) {
+  const fecha = new Date();
+  fecha.setDate(fecha.getDate() + dias);
 
-    // Serializamos los datos y codificamos los caracteres especiales.
-    const contenido = encodeURIComponent(JSON.stringify(valor));
+  // Convertimos el valor a JSON y codificamos su contenido.
+  const contenido = encodeURIComponent(JSON.stringify(valor));
 
-    document.cookie = `${nombre}=${contenido}; expires=${fecha.toUTCString()}; path=/`;
+  const cookie = `${nombre}=${contenido}`;
+
+  // Evitamos superar el límite de almacenamiento establecido.
+  if (cookie.length > limite) {
+    return false;
+  }
+
+  document.cookie = `${cookie}; expires=${fecha.toUTCString()}; path=/`;
+
+  // Comprobamos si el navegador ha almacenado el contenido.
+  return obtenerContenidoCookie(nombre) === contenido;
 }
 
-export function leerCookie(nombre) {
-    const cookies = document.cookie.split(";");
+// Obtiene el contenido de una cookie sin decodificarlo.
+function obtenerContenidoCookie(nombre) {
+  const cookies = document.cookie.split(";");
+  const prefijo = nombre + "=";
 
-    for (const cookie of cookies) {
-        const contenido = cookie.trim();
-        const prefijo = nombre + "=";
+  for (const cookie of cookies) {
+    const contenido = cookie.trim();
 
-        if (contenido.startsWith(prefijo)) {
-            const valor = contenido.substring(prefijo.length);
-
-            try {
-                return JSON.parse(decodeURIComponent(valor));
-            } catch (error) {
-                return null;
-            }
-        }
+    if (contenido.startsWith(prefijo)) {
+      return contenido.substring(prefijo.length);
     }
+  }
 
-    return null;
+  return null;
 }
 
+// Recupera el valor original almacenado en una cookie.
+export function leerCookie(nombre, valorInicial = null) {
+  const contenido = obtenerContenidoCookie(nombre);
+
+  if (contenido === null) {
+    return valorInicial;
+  }
+
+  try {
+    return JSON.parse(decodeURIComponent(contenido));
+  } catch (error) {
+    return null;
+  }
+}
+
+// Elimina una cookie estableciendo una fecha de expiración pasada.
 export function eliminarCookie(nombre) {
-    document.cookie = `${nombre}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+  document.cookie = `${nombre}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
 }

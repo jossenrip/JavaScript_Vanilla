@@ -245,6 +245,52 @@ modifica alguno de los campos.
 El botón permanece deshabilitado mientras exista algún
 campo vacío o incorrecto.
 
+## Almacenamiento de tarjetas
+
+Las tarjetas de vocabulario se almacenan mediante cookies independientes
+para cada usuario.
+
+El nombre de cada cookie se genera utilizando el prefijo
+`vocabapp_tarjetas_` seguido del identificador del usuario en minúsculas.
+
+Cada usuario dispone de un array de objetos con las siguientes
+propiedades.
+
+| Propiedad | Tipo | Descripción |
+| --- | --- | --- |
+| palabra | String | Palabra original. |
+| traduccion | String | Traducción de la palabra. |
+| categoria | String | Categoría gramatical. |
+| dificultad | Number | Número entero comprendido entre 1 y 5. |
+
+Para almacenar los datos se utiliza `JSON.stringify()` junto con
+`encodeURIComponent()`. Para recuperarlos se realiza el proceso inverso
+mediante `decodeURIComponent()` y `JSON.parse()`.
+
+También se valida la estructura de los datos recuperados para detectar
+posibles errores en el contenido de las cookies.
+
+### Capacidad de almacenamiento
+
+Las cookies disponen de una capacidad aproximada de 4 KB.
+
+Se ha establecido un límite preventivo de 3800 bytes para el nombre
+y el valor codificado de la cookie de tarjetas de cada usuario.
+
+Una tarjeta con una palabra como "house", su traducción "casa",
+la categoría "Sustantivo" y una dificultad de 2 ocupa aproximadamente
+128 bytes incluyendo los separadores del array.
+
+Con tarjetas de tamaño similar se pueden almacenar aproximadamente
+29 tarjetas por usuario.
+
+La capacidad real depende de la longitud de los textos y de los
+caracteres utilizados.
+
+Antes de guardar se calcula el tamaño del contenido codificado.
+Si supera el límite establecido, se cancela la escritura para
+conservar los datos anteriores.
+
 ## Pruebas funcionales
 
 ### Pantalla de bienvenida y acceso
