@@ -230,6 +230,21 @@ los siguientes eventos:
 El campo permite eliminar su contenido para introducir
 un nuevo nivel de dificultad.
 
+### Activación dinámica del botón Guardar
+
+El estado del botón Guardar depende de la validez de los
+cuatro campos del formulario.
+
+La función `formularioValido()` agrupa las comprobaciones
+de palabra, traducción, categoría y dificultad.
+
+Mediante los eventos `input` y `change` se actualiza
+automáticamente el estado del botón cada vez que se
+modifica alguno de los campos.
+
+El botón permanece deshabilitado mientras exista algún
+campo vacío o incorrecto.
+
 ## Pruebas funcionales
 
 ### Pantalla de bienvenida y acceso
@@ -297,7 +312,11 @@ un nuevo nivel de dificultad.
 - [x] Función de validación de palabra y traducción.
 - [x] Función de validación de categoría.
 - [x] Implementación de la restricción de dificultad del 1 al 5.
-- [ ] Validación dinámica del formulario de tarjetas.
+- [x] Implementación de la validación dinámica del formulario.
+- [x] Activación y desactivación automática del botón Guardar.
+- [ ] Almacenamiento de tarjetas por usuario.
+- [ ] Listado y contador de tarjetas.
+- [ ] Guardado asíncrono de tarjetas.
 - [ ] Gestión de tarjetas de vocabulario.
 - [ ] Parte opcional 1.
 - [ ] Parte opcional 2.

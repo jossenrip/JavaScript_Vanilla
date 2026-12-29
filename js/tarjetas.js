@@ -23,8 +23,23 @@ export function configurarTarjetas(mostrarPantalla) {
     const volverInicio = document.getElementById("volverInicio");
     const formulario = document.getElementById("formularioTarjeta");
     const palabra = document.getElementById("palabra");
+    const traduccion = document.getElementById("traduccion");
+    const categoria = document.getElementById("categoria");
     const dificultad = document.getElementById("dificultad");
     const guardar = document.getElementById("guardarTarjeta");
+
+    function formularioValido() {
+    return (
+            validarTexto(palabra.value) &&
+            validarTexto(traduccion.value) &&
+            validarCategoria(categoria.value) &&
+            validarDificultad(dificultad.value)
+        );
+    }
+
+    function actualizarBotonGuardar() {
+        guardar.disabled = !formularioValido();
+    }
 
     dificultad.addEventListener("beforeinput", (evento) => {
         if (evento.data !== null && !validarDificultad(evento.data)) {
@@ -47,10 +62,17 @@ export function configurarTarjetas(mostrarPantalla) {
         }
     });
 
+    formulario.addEventListener("input", actualizarBotonGuardar);
+    categoria.addEventListener("change", actualizarBotonGuardar);
+
+    formulario.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+    });
+
     irTarjetas.addEventListener("click", () => {
         // Reiniciamos el formulario al entrar de nuevo en la pantalla.
         formulario.reset();
-        guardar.disabled = true;
+        actualizarBotonGuardar();
 
         mostrarPantalla("tarjetas");
         palabra.focus();
