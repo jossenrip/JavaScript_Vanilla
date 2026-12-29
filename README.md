@@ -191,6 +191,30 @@ sin modificar la información de la última visita.
 La navegación y los eventos de esta pantalla se gestionan
 desde el módulo `js/tarjetas.js`.
 
+## Validación de tarjetas
+
+### Palabra y traducción
+
+Se ha implementado una función común para comprobar que los
+campos de palabra y traducción contienen al menos un carácter
+distinto de un espacio en blanco.
+
+Para ello se utiliza el método `trim()`, que permite eliminar
+los espacios exteriores sin modificar los espacios interiores
+de las expresiones.
+
+### Categoría
+
+Se ha definido una lista de categorías permitidas:
+
+- Sustantivo.
+- Verbo.
+- Adjetivo.
+- Expresión.
+
+La función `validarCategoria()` utiliza el método `includes()`
+para comprobar que el valor recibido pertenece a dicha lista.
+
 ## Pruebas funcionales
 
 ### Pantalla de bienvenida y acceso
@@ -255,7 +279,10 @@ desde el módulo `js/tarjetas.js`.
 - [x] Estructura del formulario de tarjetas.
 - [x] Reinicio del formulario al acceder.
 - [x] Navegación de regreso a Inicio.
-- [ ] Validación de los campos de las tarjetas.
+- [x] Función de validación de palabra y traducción.
+- [x] Función de validación de categoría.
+- [ ] Restricción de los valores de dificultad.
+- [ ] Validación dinámica del formulario de tarjetas.
 - [ ] Gestión de tarjetas de vocabulario.
 - [ ] Parte opcional 1.
 - [ ] Parte opcional 2.

@@ -1,3 +1,19 @@
+const categorias = [
+    "Sustantivo",
+    "Verbo",
+    "Adjetivo",
+    "Expresión"
+];
+
+export function validarTexto(texto) {
+    return texto.trim().length > 0;
+}
+
+// Validamos las categorías, de esta forma no podrán añadir categorías desde las herramientas de desarrollo del navegador.
+export function validarCategoria(categoria) {
+    return categorias.includes(categoria);
+}
+
 export function configurarTarjetas(mostrarPantalla) {
     const irTarjetas = document.getElementById("irTarjetas");
     const volverInicio = document.getElementById("volverInicio");
